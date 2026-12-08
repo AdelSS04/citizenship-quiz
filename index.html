@@ -68,6 +68,7 @@ header p{margin:2px 0 0;opacity:.9;font-size:14px}
 <div class="opts" id="opts">
   <label><input type="checkbox" id="shuf" checked> Ordre aléatoire</label>
   <label>Thème <select id="theme"></select></label>
+  <label>Afficher <select id="done"><option value="">Toutes</option><option value="ans">Déjà répondues (✓ ou ✗)</option><option value="m">Réussies</option><option value="w">Ratées</option><option value="new">Non répondues</option></select></label>
 </div>
 
 <style>
@@ -225,8 +226,8 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 $("theme").innerHTML='<option value="">Tous</option>'+THEMES.map((t,i)=>`<option value="${i}">${t[0]} (${t[2]-t[1]+1})</option>`).join("");
 
 function pool(m){
-  const th=$("theme").value;
-  return Q.map((_,i)=>i).filter(i=>(th===""||themeOf(i+1)==th)&&(
+  const th=$("theme").value,df=$("done").value;
+  return Q.map((_,i)=>i).filter(i=>(th===""||themeOf(i+1)==th)&&(df===""||(df==="ans"?status(i)!=="new":status(i)===df))&&(
     m==="new"?status(i)==="new":m==="wrong"?status(i)==="w":m==="star"?S[i]?.s:true));
 }
 function start(m,only){
@@ -338,7 +339,7 @@ function renderList(){
 $("qlist").onclick=e=>{const b=e.target.closest(".qi");if(!b)return;start("all",+b.dataset.i);$("card").scrollIntoView({behavior:"smooth",block:"start"})};
 $("search").oninput=renderList;$("lfilter").onchange=renderList;
 $("modes").onclick=e=>{const b=e.target.closest("button");if(b)start(b.dataset.m)};
-$("shuf").onchange=()=>start(mode);$("theme").onchange=()=>start(mode);
+$("shuf").onchange=()=>start(mode);$("theme").onchange=()=>start(mode);$("done").onchange=()=>start(mode);
 $("resetBtn").onclick=()=>{$("confirm").classList.add("on");$("resetBtn").style.display="none"};
 $("resetNo").onclick=()=>{$("confirm").classList.remove("on");$("resetBtn").style.display=""};
 $("resetYes").onclick=()=>{S={};H=[];R=Date.now();save();$("resetNo").onclick();refresh();start(mode==="exam"?"all":mode)};
