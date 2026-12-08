@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Canada dans le temps</title>
+<meta name="claude:search" content="Page d'histoire du Canada en français pour réviser l'examen de citoyenneté : une frise des grandes époques à l'échelle du temps, les événements datés de chaque époque, un schéma de l'entrée des provinces et territoires dans le pays, la liste des personnages avec leurs dates et leurs actions, et un résumé de chaque province et territoire. Style rouge et blanc de carnet d'étude, comme une frise chronologique de manuel scolaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, ordered, a school history book
+   IDEA the fold-out timeline at the back of a history textbook
+   PICTURE the eras of Canada as coloured bands at true time scale, 1497 to today
+   COLOUR paper #f6f3ef, ink, flag red #c8102e, one colour per era
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk
+   LAYOUT red header with the era band; then eras, growth of the country, people, provinces */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ef,#141213);--card:light-dark(#fff,#1f1c1d);--ink:light-dark(#1b1718,#f1ecea);--mute:light-dark(#6b6264,#a79e9f);--line:light-dark(#e4ddd8,#352f30);--red:light-dark(#c8102e,#ff5468);--e1:#e5734a;--e2:#2b5ea7;--e3:#c8102e;--e4:#2f7d5b;--e5:#6b4fa0;--e6:#d9a400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+header{background:#c8102e;color:#fff;padding:24px 0 26px}
+header h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;letter-spacing:-.02em}
+header p{margin:8px 0 0;max-width:66ch;opacity:.92}
+header a{color:#fff}
+.back{display:inline-flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:14px;font-weight:600}
+.band{display:flex;height:54px;border-radius:10px;overflow:hidden;margin-top:22px;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.band a{display:block;height:100%;text-decoration:none}
+.band a:hover{filter:brightness(1.12)}
+.ticks{position:relative;height:22px;font-size:13px;font-weight:600}
+.ticks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 14px;margin-top:12px;font-size:14px}
+.legend a{display:flex;gap:8px;align-items:flex-start;text-decoration:none;color:#fff}
+.legend i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:3px;box-shadow:0 0 0 1.5px #fff}
+.legend b{display:block}
+nav.toc{display:flex;gap:6px;overflow-x:auto;padding:14px 0 12px;background:var(--bg)}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:2}}
+a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section{padding:28px 0 8px;border-top:1px solid var(--line)}
+section>h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.intro{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.era{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px 30px;padding:20px 0;border-bottom:1px solid var(--line)}
+.era:last-child{border-bottom:0}
+@media(max-width:760px){.era{grid-template-columns:minmax(0,1fr)}}
+.era h3{font-size:22px;display:flex;gap:10px;align-items:center}
+.era h3 i{flex:none;width:16px;height:16px;border-radius:5px;background:var(--c)}
+.era .yrs{font-size:15px;font-weight:600;color:var(--c);margin:4px 0 8px;filter:brightness(.9)}
+.era p{margin:0;max-width:60ch}
+ol.ev{list-style:none;margin:0;padding:0;border-left:3px solid var(--c)}
+ol.ev li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:6px 0 6px 14px;position:relative}
+ol.ev li::before{content:"";position:absolute;left:-7.5px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--card);box-shadow:0 0 0 3px var(--c)}
+ol.ev b{min-width:5.2em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n{color:var(--mute);font-size:13px;white-space:nowrap}
+.grow{display:grid;gap:8px}
+.gr{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:4px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.gr>b{font-size:20px;font-variant-numeric:tabular-nums;grid-row:span 2}
+.sq{display:flex;flex-wrap:wrap;gap:4px}
+.sq i{width:22px;height:22px;border-radius:5px;background:var(--line)}
+.sq i.p{background:var(--red)}.sq i.t{background:var(--ink)}
+.sq i.new{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
+.sq i.t.new{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.gr span{font-size:15px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.key span{display:flex;gap:6px;align-items:center}.key i{width:14px;height:14px;border-radius:4px}
+.tools{margin:0 0 12px}
+.tools input{width:100%;max-width:480px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.y{font-weight:800;color:var(--red);white-space:nowrap}
+td.p{font-weight:800}
+.hide{display:none!important}
+.provs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.pv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:5px solid var(--c)}
+.pv h3{font-size:20px}
+.pv .meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:4px 0 8px}
+.pv .meta b{color:var(--ink)}
+.pv p{margin:0;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 46px;color:var(--mute);font-size:14px}
+footer p{margin:6px 0;max-width:80ch}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 8px}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:400}.sq i{width:17px;height:17px}#people td::before{display:none}#people tr{grid-template-columns:auto minmax(0,1fr);column-gap:8px}#people td:nth-child(n+3){grid-column:1/-1}}
+@media print{nav.toc,.tools,.back{display:none}header{background:none;color:#000}.legend a{color:#000}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="back"><a href="https://citizenship.adellajil.com/">← Quiz des 500 questions</a><a href="https://citizenship.adellajil.com/revision.html">Fiche de révision</a></div>
+  <h1>Le Canada dans le temps</h1>
+  <p>Ce qui s'est passé, dans l'ordre : les grandes époques, qui a fait quoi et quand, puis chaque province et territoire. La bande ci-dessous est à l'échelle : chaque couleur occupe la place de sa durée réelle.</p>
+  <div class="band" id="band" role="img" aria-label="Les six époques de l'histoire du Canada, de 1497 à aujourd'hui, à l'échelle"></div>
+  <div class="ticks" id="ticks"></div>
+  <div class="legend" id="legend"></div>
+</div></header>
+
+<main class="wrap">
+<nav class="toc" aria-label="Sections"><a href="#epoques">Les époques</a><a href="#croissance">Le pays grandit</a><a href="#personnages">Personnages</a><a href="#provinces">Provinces et territoires</a></nav>
+
+<section id="epoques"><h2>Les époques</h2>
+<p class="intro">Avant 1497, le territoire était habité depuis des milliers d'années par les peuples autochtones, venus d'Asie selon le guide ; les Vikings ont visité Terre-Neuve vers l'an 1000 (L'Anse aux Meadows) sans s'y établir. Le nº renvoie à la question du quiz.</p>
+<div id="eras"></div>
+</section>
+
+<section id="croissance"><h2>Le pays grandit : 4 provinces en 1867, 13 aujourd'hui</h2>
+<p class="intro">Chaque carré est une province ou un territoire. Le contour marque ceux qui viennent d'entrer.</p>
+<div class="key"><span><i style="background:var(--red)"></i>Province</span><span><i style="background:var(--ink)"></i>Territoire</span></div>
+<div class="grow" id="grow"></div>
+</section>
+
+<section id="personnages"><h2>Personnages : qui a fait quoi, et quand</h2>
+<p class="intro">Classés par date. Tapez un nom, une date ou un mot pour filtrer.</p>
+<div class="tools"><input id="q" type="search" placeholder="Chercher (ex. : Riel, 1867, insuline)…" aria-label="Filtrer les personnages"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Personne</th><th>Ce qu'il ou elle a fait</th><th>nº</th></tr></thead><tbody id="people"></tbody></table></div>
+<p class="intro hide" id="none">Aucun personnage pour cette recherche.</p>
+</section>
+
+<section id="provinces"><h2>Provinces et territoires, dans l'ordre d'entrée</h2>
+<p class="intro">Pour chacun : la date d'entrée dans le Canada, la capitale, la région et l'essentiel à retenir.</p>
+<div class="provs" id="provs"></div>
+</section>
+
+<footer>
+<p><b style="color:var(--ink)">Projet open source.</b> Une erreur ? Signalez-la ou contribuez sur <a href="https://github.com/AdelSS04/citizenship-quiz">github.com/AdelSS04/citizenship-quiz</a>.</p>
+<p>Faits tirés des 500 questions du quiz et du guide officiel <a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/publications-guides/decouvrir-canada.html">Découvrir le Canada</a>.</p>
+</footer>
+</main>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NOW=new Date().getFullYear();
+const ERAS=[
+{id:"exploration",c:"--e1",a:1497,b:1608,name:"Exploration",yrs:"1497–1608",
+ txt:"Les Européens cherchent une route vers l'Asie et cartographient la côte. Ils y trouvent surtout du poisson et des fourrures.",
+ ev:[["1497","Jean Cabot cartographie la côte atlantique : début de l'exploration européenne","116, 120"],["1534–1542","Jacques Cartier remonte le Saint-Laurent jusqu'aux sites de Québec et Montréal","118"],["années 1550","Le nom « Canada » (kanata, « village ») apparaît sur les cartes","121, 122"],["1604","Premiers colons français en Acadie (Maritimes)","100"]]},
+{id:"nouvelle-france",c:"--e2",a:1608,b:1763,name:"Nouvelle-France",yrs:"1608–1763",
+ txt:"La France s'installe le long du Saint-Laurent. La traite des fourrures (castor) fait vivre la colonie, avec les voyageurs et coureurs des bois alliés aux Premières Nations. La France et la Grande-Bretagne se disputent l'Amérique du Nord.",
+ ev:[["1608","Samuel de Champlain fonde la ville de Québec",""],["1610","Début de la colonisation anglaise à Terre-Neuve","117"],["1670","Le roi Charles II crée la Compagnie de la Baie d'Hudson","127, 128"],["1690","Frontenac refuse de rendre Québec aux Anglais","144"],["1755–1763","Grand Dérangement : déportation des Acadiens","101"],["1758","Première assemblée élue, en Nouvelle-Écosse","147"],["1759","Bataille des plaines d'Abraham : fin de l'empire français en Amérique","134"]]},
+{id:"britannique",c:"--e3",a:1763,b:1867,name:"Amérique du Nord britannique",yrs:"1763–1867",
+ txt:"Les colonies deviennent britanniques. Les loyalistes arrivent après l'indépendance américaine, le Canada repousse l'invasion de 1812, puis les colonies obtiennent le gouvernement responsable et s'unissent.",
+ ev:[["1763","Proclamation royale de George III : droits territoriaux des Autochtones ; la colonie devient la Province de Québec","80, 135"],["1774","Acte de Québec : liberté religieuse, droit civil français","137–139"],["1776","Indépendance des États-Unis ; les loyalistes viennent au Canada","140, 141"],["1791","Acte constitutionnel : Haut-Canada et Bas-Canada ; le nom « Canada » devient officiel","148–153"],["1812–1814","Guerre de 1812 : le Canada repousse l'invasion américaine","159–162"],["1833","Abolition de l'esclavage dans l'Empire britannique","155"],["1837–1838","Rébellions dans le Haut et le Bas-Canada","164"],["1840","Union : Province du Canada","168"],["1847–1849","Gouvernement responsable en Nouvelle-Écosse, puis au Canada-Uni","170–172"],["1857","La reine Victoria choisit Ottawa comme capitale","446"],["1864","Conférence de Charlottetown ; Tilley propose « Dominion »","182, 456"]]},
+{id:"dominion",c:"--e4",a:1867,b:1914,name:"Un pays qui grandit",yrs:"1867–1914",
+ txt:"La Confédération crée le Dominion du Canada, qui s'étend d'un océan à l'autre. Le chemin de fer, l'immigration et la ruée vers l'or peuplent l'Ouest et le Nord.",
+ ev:[["1867","Confédération, 1er juillet : Ontario, Québec, Nouvelle-Écosse, Nouveau-Brunswick","176–179"],["1870","Le Manitoba entre dans le Canada (Louis Riel)","187"],["1871","La Colombie-Britannique entre dans le Canada",""],["1873","L'Île-du-Prince-Édouard entre dans le Canada",""],["1885","Taxe d'entrée imposée aux immigrants chinois","208"],["années 1890","Ruée vers l'or du Klondike au Yukon","485"],["1905","L'Alberta et la Saskatchewan deviennent provinces",""]]},
+{id:"guerres",c:"--e5",a:1914,b:1945,name:"Guerres et crise",yrs:"1914–1945",
+ txt:"Le Canada se bat dans deux guerres mondiales et gagne en indépendance. Les femmes obtiennent le droit de vote ; la Grande Dépression des années 1930 frappe durement.",
+ ev:[["1916","Le Manitoba accorde le vote aux femmes, le premier","198"],["1917","Crête de Vimy, 9 avril : « troupes de choc de l'Empire »","193, 194"],["1918","Fin de la Première Guerre, 11 novembre","196"],["1920","Formation du Groupe des Sept","236"],["1921","Le rouge et le blanc deviennent les couleurs nationales","377"],["1927","Pension de vieillesse","222"],["1939–1945","Seconde Guerre : plus d'un million de Canadiens servent","205, 206"],["1940","Assurance-chômage","221"]]},
+{id:"moderne",c:"--e6",a:1945,b:NOW,name:"Le Canada moderne",yrs:"1945 à aujourd'hui",
+ txt:"Prospérité, programmes sociaux, alliances (ONU, OTAN, NORAD), Révolution tranquille, drapeau, Charte et libre-échange : le Canada prend son visage actuel.",
+ ev:[["1947","Pétrole découvert en Alberta","214"],["1948","Les Canadiens d'origine japonaise obtiennent le vote","233"],["1949","Terre-Neuve-et-Labrador entre dans le Canada","185"],["1950–1953","Guerre de Corée","216"],["1960","Les Autochtones obtiennent le vote fédéral","234"],["années 1960","Révolution tranquille au Québec","228"],["1965","Drapeau à la feuille d'érable ; RPC et RRQ","375, 223"],["1967","Centenaire ; Ordre du Canada","400"],["1969","Loi sur les langues officielles","230"],["1980","Ô Canada devient l'hymne national","395"],["1982","Charte des droits et libertés","22"],["1988","Libre-échange avec les États-Unis","420"],["1994","ALENA avec le Mexique","421"],["1999","Création du Nunavut","186"],["2006","Les Québécois, une nation ; excuses pour la taxe d'entrée","103, 189"],["2008","Excuses pour les pensionnats","83"],["2021","Mary Simon, première gouverneure générale autochtone","269"],["2022","Charles III devient roi","2"]]}];
+const A=ERAS[0].a,T=NOW-A,pct=e=>((e.b-e.a)/T*100).toFixed(2);
+document.getElementById("band").innerHTML=ERAS.map(e=>`<a href="#${e.id}" style="width:${pct(e)}%;background:var(${e.c})" title="${esc(e.name)} (${esc(e.yrs)})" aria-label="${esc(e.name)}"></a>`).join("");
+document.getElementById("ticks").innerHTML=[1497,1608,1763,1867,1945,NOW].map(y=>`<span style="left:${((y-A)/T*100).toFixed(2)}%">${y===NOW?"auj.":y}</span>`).join("");
+document.getElementById("legend").innerHTML=ERAS.map(e=>`<a href="#${e.id}"><i style="background:var(${e.c})"></i><span><b>${esc(e.name)}</b>${esc(e.yrs)}</span></a>`).join("");
+document.getElementById("eras").innerHTML=ERAS.map(e=>`<article class="era" id="${e.id}" style="--c:var(${e.c})"><div><h3><i></i>${esc(e.name)}</h3><div class="yrs">${esc(e.yrs)}</div><p>${esc(e.txt)}</p></div><ol class="ev">${e.ev.map(([y,t,n])=>`<li><b>${esc(y)}</b><span>${esc(t)} ${n?`<span class="n">nº ${esc(n)}</span>`:""}</span></li>`).join("")}</ol></article>`).join("");
+const JOIN=[["1867","Ontario, Québec, Nouvelle-Écosse, Nouveau-Brunswick",["p","p","p","p"]],["1870","Manitoba et Territoires du Nord-Ouest",["p","t"]],["1871","Colombie-Britannique",["p"]],["1873","Île-du-Prince-Édouard",["p"]],["1898","Yukon",["t"]],["1905","Alberta et Saskatchewan",["p","p"]],["1949","Terre-Neuve-et-Labrador",["p"]],["1999","Nunavut",["t"]]];
+let have=[];
+document.getElementById("grow").innerHTML=JOIN.map(([y,w,add])=>{const old=have.slice();have=have.concat(add);const p=have.filter(x=>x==="p").length,t=have.length-p;
+  const sq=[...old.map(k=>`<i class="${k}"></i>`),...add.map(k=>`<i class="${k} new"></i>`)].join("");
+  return `<div class="gr"><b>${y}</b><div class="sq" aria-hidden="true">${sq}</div><span>+ ${esc(w)} · <strong>${p} province${p>1?"s":""}${t?`, ${t} territoire${t>1?"s":""}`:""}</strong></span></div>`}).join("");
+const PEOPLE=[
+["1215","Barons anglais et le roi Jean","Signent la Magna Carta (Grande Charte des libertés) en Angleterre","43, 44"],
+["1497","Jean Cabot (John Cabot)","Premier à cartographier la côte atlantique du Canada","116"],
+["1534–1542","Jacques Cartier","Premier à remonter le Saint-Laurent, voit les sites de Québec et Montréal","118"],
+["1608","Samuel de Champlain","Fonde la ville de Québec",""],
+["1670","Le roi Charles II","Accorde ses droits exclusifs à la Compagnie de la Baie d'Hudson","128"],
+["1690","Le comte de Frontenac","Refuse de rendre Québec : « par la bouche de mes canons »","144"],
+["fin des années 1600","Pierre Le Moyne d'Iberville","Héros de la Nouvelle-France, victoires de la baie James aux Caraïbes","145"],
+["1759","James Wolfe et le marquis de Montcalm","Généraux britannique et français, tous deux tués aux plaines d'Abraham","134"],
+["1763","Le roi George III","Proclamation royale : garantit les droits territoriaux autochtones","81"],
+["1775–1783","Sir Guy Carleton (Lord Dorchester)","Défend les Canadiens, repousse l'invasion américaine, supervise l'arrivée des loyalistes","146"],
+["années 1780","Joseph Brant","Mène des milliers de Mohawks loyalistes au Canada","142"],
+["1791–1796","John Graves Simcoe","Premier lieutenant-gouverneur du Haut-Canada, fonde York (Toronto)","154"],
+["1812","Sir Isaac Brock","Défend le Haut-Canada pendant la guerre de 1812",""],
+["1815","Le duc de Wellington","Vainqueur de Napoléon ; envoie construire le canal Rideau, origine d'Ottawa","163"],
+["1837–1838","Sir Étienne-Paschal Taché, Sir George-Étienne Cartier","Liés aux rébellions, deviennent ensuite Pères de la Confédération","164, 169"],
+["1839","Lord Durham","Recommande d'unir le Haut et le Bas-Canada et le gouvernement responsable","211"],
+["1847–1848","Joseph Howe","Mène le combat du gouvernement responsable en Nouvelle-Écosse",""],
+["1848–1849","Lord Elgin","Gouverneur qui instaure le gouvernement responsable au Canada-Uni","172"],
+["1848","Louis-Hippolyte La Fontaine (avec Robert Baldwin)","Premier chef d'un gouvernement responsable, défenseur du français","173"],
+["1854","Alexander Roberts Dunn","Premier Canadien à recevoir la Croix de Victoria (guerre de Crimée)","403"],
+["1857","La reine Victoria","Choisit Ottawa comme capitale","445, 446"],
+["1864","Sir Leonard Tilley","Propose le nom « Dominion du Canada », inspiré du psaume 72","182, 183"],
+["1867","Sir John A. Macdonald","Père de la Confédération, premier premier ministre du Canada","188"],
+["1869–1885","Louis Riel","Défend les Métis, « père du Manitoba » (1870)","187"],
+["1874","Matthew Evans et Henry Woodward","Inventent une ampoule électrique, brevet vendu à Edison","246"],
+["1876","Alexander Graham Bell","Invente le téléphone","243"],
+["1879","Sir Sandford Fleming","Propose le système mondial des fuseaux horaires","245"],
+["1891","James Naismith","Invente le basketball","240"],
+["1896–1911","Sir Wilfrid Laurier","Premier PM canadien-français depuis la Confédération ; sur le billet de 5 $","190, 191"],
+["1917","Sir Arthur Currie","Général à Vimy, plus grand soldat canadien de la Première Guerre","195"],
+["1920","Le Groupe des Sept","Peintres paysagistes canadiens","236"],
+["1921","Sir Frederick Banting et Charles Best","Découvrent l'insuline","248"],
+["1935–1940","John Buchan (Lord Tweedsmuir)","Gouverneur général populaire, auteur écossais","104"],
+["XXe siècle","Emily Carr","Peint les forêts et les artefacts autochtones de la côte Ouest","237"],
+["XXe siècle","Sir Ernest MacMillan et Healey Willan","Musiciens reconnus au Canada et à l'étranger","235"],
+["XXe siècle","Joseph-Armand Bombardier","Invente la motoneige","244"],
+["1950","Dr John A. Hopps","Invente le premier stimulateur cardiaque","247"],
+["XXe siècle","Jean-Paul Riopelle","Peintre abstrait québécois","238"],
+["1980","Terry Fox","Marathon de l'espoir pour la recherche sur le cancer","242"],
+["1982","La reine Élisabeth II","Proclame la Loi constitutionnelle de 1982 et la Charte","56"],
+["1986–2003","Denys Arcand","Cinéaste québécois primé à l'étranger","239"],
+["1996","Donovan Bailey","Record du monde, deux médailles d'or aux Jeux d'Atlanta","241"],
+["2021","Mary Simon","Première gouverneure générale autochtone","269"],
+["2022","Le roi Charles III","Devient roi du Canada le 8 septembre","1, 2"]];
+const pb=document.getElementById("people");
+pb.innerHTML=PEOPLE.map(([d,p,w,n])=>`<tr><td class="y" data-l="Date">${esc(d)}</td><td class="p" data-l="Personne">${esc(p)}</td><td data-l="Ce qu'il ou elle a fait">${esc(w)}</td><td class="n" data-l="nº">${esc(n)}</td></tr>`).join("");
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+document.getElementById("q").oninput=e=>{const q=norm(e.target.value.trim());let k=0;[...pb.rows].forEach(r=>{const ok=!q||norm(r.textContent).includes(q);r.classList.toggle("hide",!ok);if(ok)k++});document.getElementById("none").classList.toggle("hide",k>0)};
+const PROV=[
+["Ontario","1867","Toronto","Canada central","--e3","Plus d'un tiers des Canadiens y vivent. Fondé par les loyalistes. Toronto est la plus grande ville et le centre financier du pays ; Ottawa, la capitale nationale, y est aussi. Cœur manufacturier, bordé par les Grands Lacs."],
+["Québec","1867","Québec","Canada central","--e2","Majorité francophone, le plus de Canadiens bilingues. Ancienne Nouvelle-France, le long du Saint-Laurent. Montréal est la 2e ville du pays. Révolution tranquille dans les années 1960 ; les Québécois reconnus comme nation en 2006."],
+["Nouvelle-Écosse","1867","Halifax","Atlantique (Maritimes)","--e4","Première assemblée élue (1758) et premier gouvernement responsable (1847–1848). Pêche, foresterie, agriculture et mines. Halifax est un grand port de la côte Est."],
+["Nouveau-Brunswick","1867","Fredericton","Atlantique (Maritimes)","--e1","Fondé par les loyalistes de l'Empire-Uni. Seule province officiellement bilingue, avec une forte communauté acadienne. Forêts, pêche et agriculture."],
+["Manitoba","1870","Winnipeg","Prairies","--e6","Entré grâce à Louis Riel, « père du Manitoba ». Premier à donner le vote aux femmes (1916). Plus grande population autochtone selon le guide, forte communauté francophone et culture ukrainienne. Agriculture et mines."],
+["Territoires du Nord-Ouest","1870","Yellowknife","Nord","--e5","Yellowknife est la « capitale du diamant de l'Amérique du Nord ». Mines de diamants ; le fleuve Mackenzie, le plus long du Canada, le traverse."],
+["Colombie-Britannique","1871","Victoria","Côte Ouest","--e4","Seule province de la côte Ouest, bordée par le Pacifique. Capitale Victoria, sur l'île de Vancouver ; Vancouver est le grand port vers l'Asie. Connue pour ses produits forestiers."],
+["Île-du-Prince-Édouard","1873","Charlottetown","Atlantique (Maritimes)","--e3","Plus petite province, berceau de la Confédération (conférence de Charlottetown, 1864). Reliée au Nouveau-Brunswick par le pont de la Confédération. Plages, terre rouge et pommes de terre."],
+["Yukon","1898","Whitehorse","Nord","--e1","Créé lors de la ruée vers l'or du Klondike (années 1890). Les mines font vivre l'économie. Record de froid du Canada (−63 °C) et mont Logan, le plus haut sommet du pays."],
+["Alberta","1905","Edmonton","Prairies","--e2","Plus grand producteur de pétrole et de gaz, depuis la découverte de 1947. Élevage et agriculture. Calgary est sa plus grande ville."],
+["Saskatchewan","1905","Regina","Prairies","--e6","« Grenier du monde » et « province du blé ». Aussi riche en potasse et en pétrole."],
+["Terre-Neuve-et-Labrador","1949","St. John's","Atlantique","--e5","Plus ancienne colonie de l'Empire britannique (1610), dernière province entrée. Son propre fuseau horaire. Pêche, pétrole en mer et hydroélectricité au Labrador."],
+["Nunavut","1999","Iqaluit","Nord","--e4","« Notre terre » en inuktitut. Créé à partir de l'est des Territoires du Nord-Ouest. Environ 85 % d'Inuits ; l'inuktitut est langue officielle et première langue dans les écoles. Capitale sur l'île de Baffin."]];
+document.getElementById("provs").innerHTML=PROV.map(([n,y,c,r,col,t])=>`<article class="pv" style="--c:var(${col})"><h3>${esc(n)}</h3><div class="meta"><span>Entrée : <b>${esc(y)}</b></span><span>Capitale : <b>${esc(c)}</b></span><span>${esc(r)}</span></div><p>${esc(t)}</p></article>`).join("");
+}
+</script>
+</body>
+</html>
