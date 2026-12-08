@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Citoyenneté 500</title>
-<meta name="claude:search" content="Application de pratique pour l'examen de citoyenneté canadienne avec 500 questions à choix multiples tirées du guide Découvrir le Canada. On répond aux questions, on voit la bonne réponse et l'explication, et on suit sa progression par thème. Comprend un mode examen chronométré de 20 questions, la révision des erreurs, des favoris et une liste filtrable des questions. Style sobre rouge et blanc, comme un carnet d'étude ou un jeu de cartes-éclair.">
+<meta name="claude:search" content="Application de pratique pour l'examen de citoyenneté canadienne avec 500 questions à choix multiples tirées du guide Découvrir le Canada. On répond aux questions, on voit la bonne réponse et l'explication, et on suit sa progression par thème. Comprend un mode examen chronométré de 20 questions, la révision des erreurs, des favoris, une liste filtrable des questions et une fiche de révision. Style sobre rouge et blanc, comme un carnet d'étude ou un jeu de cartes-éclair.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -118,6 +118,18 @@ header p{margin:2px 0 0;opacity:.9;font-size:14px}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
 @media(max-width:600px){.trow{grid-template-columns:minmax(0,1fr) auto}.trow .tbar{grid-column:1/-1;order:3}}
 </style>
+<style>
+.revcard{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--red);color:#fff;border-radius:18px;padding:clamp(18px,3vw,28px);margin-top:26px}
+.revcard h2{font-size:clamp(22px,3vw,30px)}
+.revcard p{margin:6px 0 0;max-width:60ch;opacity:.92}
+.revcard a{flex:none;background:#fff;color:#a30d25;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.revcard a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<section class="revcard" id="revision">
+  <div><h2>Fiche de révision</h2><p>Tous les faits à retenir des 500 questions sur une seule page : par thème, avec la frise des dates, les capitales, les fêtes, les pièges et un mode pour cacher les réponses.</p></div>
+  <a href="revision.html">Ouvrir la fiche →</a>
+</section>
+
 <section class="sec">
   <h2>Progression par thème</h2>
   <div class="themes" id="themes"></div>
@@ -168,7 +180,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;display:flex;gap:12p
   <div class="qlist" id="qlist"></div>
 </section>
 <footer>
-  <span>Questions et réponses extraites de la vidéo YouTube ; fautes de transcription corrigées. Les explications sont résumées. Votre progression est enregistrée dans ce navigateur et, si vous êtes connecté à Claude, synchronisée de façon privée avec votre compte pour la retrouver sur vos autres appareils.</span>
+  <span><b>Projet open source :</b> signalez une erreur ou contribuez sur <a href="https://github.com/AdelSS04/citizenship-quiz" style="color:var(--red)">GitHub</a>. Questions et réponses extraites de la vidéo YouTube ; fautes de transcription corrigées. Les explications sont résumées. Votre progression est enregistrée dans ce navigateur et, si vous êtes connecté à Claude, synchronisée de façon privée avec votre compte pour la retrouver sur vos autres appareils.</span>
   <span><button class="btn ghost" id="resetBtn">Réinitialiser la progression</button>
   <span class="confirm" id="confirm">Tout effacer ? <button class="btn" id="resetYes">Oui</button><button class="btn ghost" id="resetNo">Non</button></span></span>
 </footer>
