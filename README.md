@@ -4,6 +4,7 @@ Application web de pratique pour l'examen de citoyenneté canadienne : 500 quest
 
 - `index.html` : l'application (HTML/CSS/JavaScript, sans dépendance ni étape de build)
 - `questions.json` : les questions (`q`), choix (`o`), index de la bonne réponse (`a`) et explication (`e`)
+- `revision.html` : la fiche de révision (tous les faits à retenir sur une page)
 
 La progression est enregistrée dans le navigateur (localStorage).
 
@@ -17,3 +18,11 @@ python3 -m http.server 8000
 ## Déploiement
 
 Site statique : déployé sur Netlify depuis la branche `main` (aucune commande de build, dossier de publication = racine).
+
+## Contribuer
+
+Le projet est open source. Une réponse fausse, une faute ou une idée ? Ouvrez une *issue* ou une *pull request* : la plupart des corrections se font dans `questions.json` (gardez l'index `a` aligné sur le tableau `o`). Indiquez la source, idéalement le guide officiel [Découvrir le Canada](https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/publications-guides/decouvrir-canada.html).
+
+## Licence
+
+Code sous licence [MIT](LICENSE).
