@@ -1,6 +1,6 @@
-# Citoyenneté canadienne · 500 questions
+# Citoyenneté canadienne · 619 questions
 
-Application web de pratique pour l'examen de citoyenneté canadienne : 500 questions à choix multiples (basées sur la vidéo « 500 Questions Citoyenneté Canadienne 2026 » et le guide *Découvrir le Canada*), avec explications, suivi de progression, révision des erreurs, favoris et examen blanc chronométré (20 questions, 30 min, 15/20 pour réussir).
+Application web de pratique pour l'examen de citoyenneté canadienne : 619 questions à choix multiples : les 500 de la vidéo « 500 Questions Citoyenneté Canadienne 2026 », plus 119 questions complémentaires (nº 501–619) tirées du guide *Découvrir le Canada* et de l'actualité (premier ministre, gouverneure générale, circonscriptions), avec explications, suivi de progression, révision des erreurs, favoris et examen blanc chronométré (20 questions, 30 min, 15/20 pour réussir).
 
 - `index.html` : l'application (HTML/CSS/JavaScript, sans dépendance ni étape de build)
 - `questions.json` : les questions (`q`), choix (`o`), index de la bonne réponse (`a`) et explication (`e`)

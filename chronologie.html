@@ -90,7 +90,7 @@ footer p{margin:6px 0;max-width:80ch}
 </head>
 <body>
 <header><div class="wrap">
-  <div class="back"><a href="https://citizenship.adellajil.com/">← Quiz des 500 questions</a><a href="https://citizenship.adellajil.com/revision.html">Fiche de révision</a></div>
+  <div class="back"><a href="https://citizenship.adellajil.com/">← Quiz des 619 questions</a><a href="https://citizenship.adellajil.com/revision.html">Fiche de révision</a></div>
   <h1>Le Canada dans le temps</h1>
   <p>Ce qui s'est passé, dans l'ordre : les grandes époques, qui a fait quoi et quand, puis chaque province et territoire. La bande ci-dessous est à l'échelle : chaque couleur occupe la place de sa durée réelle.</p>
   <div class="band" id="band" role="img" aria-label="Les six époques de l'histoire du Canada, de 1497 à aujourd'hui, à l'échelle"></div>
@@ -126,7 +126,7 @@ footer p{margin:6px 0;max-width:80ch}
 
 <footer>
 <p><b style="color:var(--ink)">Projet open source.</b> Une erreur ? Signalez-la ou contribuez sur <a href="https://github.com/AdelSS04/citizenship-quiz">github.com/AdelSS04/citizenship-quiz</a>.</p>
-<p>Faits tirés des 500 questions du quiz et du guide officiel <a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/publications-guides/decouvrir-canada.html">Découvrir le Canada</a>.</p>
+<p>Faits tirés des 619 questions du quiz et du guide officiel <a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/publications-guides/decouvrir-canada.html">Découvrir le Canada</a>.</p>
 </footer>
 </main>
 
@@ -137,7 +137,7 @@ const NOW=new Date().getFullYear();
 const ERAS=[
 {id:"exploration",c:"--e1",a:1497,b:1608,name:"Exploration",yrs:"1497–1608",
  txt:"Les Européens cherchent une route vers l'Asie et cartographient la côte. Ils y trouvent surtout du poisson et des fourrures.",
- ev:[["1497","Jean Cabot cartographie la côte atlantique : début de l'exploration européenne","116, 120"],["1534–1542","Jacques Cartier remonte le Saint-Laurent jusqu'aux sites de Québec et Montréal","118"],["années 1550","Le nom « Canada » (kanata, « village ») apparaît sur les cartes","121, 122"],["1604","Premiers colons français en Acadie (Maritimes)","100"]]},
+ ev:[["1497","Jean Cabot cartographie la côte atlantique : début de l'exploration européenne","116, 120"],["1534–1542","Jacques Cartier remonte le Saint-Laurent jusqu'aux sites de Québec et Montréal","118"],["1604","Première colonie européenne au nord de la Floride, sur l'île Sainte-Croix (de Monts et Champlain) ; Port-Royal en 1605","501"],["années 1550","Le nom « Canada » (kanata, « village ») apparaît sur les cartes","121, 122"],["1604","Premiers colons français en Acadie (Maritimes)","100"]]},
 {id:"nouvelle-france",c:"--e2",a:1608,b:1763,name:"Nouvelle-France",yrs:"1608–1763",
  txt:"La France s'installe le long du Saint-Laurent. La traite des fourrures (castor) fait vivre la colonie, avec les voyageurs et coureurs des bois alliés aux Premières Nations. La France et la Grande-Bretagne se disputent l'Amérique du Nord.",
  ev:[["1608","Samuel de Champlain fonde la ville de Québec",""],["1610","Début de la colonisation anglaise à Terre-Neuve","117"],["1670","Le roi Charles II crée la Compagnie de la Baie d'Hudson","127, 128"],["1690","Frontenac refuse de rendre Québec aux Anglais","144"],["1755–1763","Grand Dérangement : déportation des Acadiens","101"],["1758","Première assemblée élue, en Nouvelle-Écosse","147"],["1759","Bataille des plaines d'Abraham : fin de l'empire français en Amérique","134"]]},
@@ -152,7 +152,7 @@ const ERAS=[
  ev:[["1916","Le Manitoba accorde le vote aux femmes, le premier","198"],["1917","Crête de Vimy, 9 avril : « troupes de choc de l'Empire »","193, 194"],["1918","Fin de la Première Guerre, 11 novembre","196"],["1920","Formation du Groupe des Sept","236"],["1921","Le rouge et le blanc deviennent les couleurs nationales","377"],["1927","Pension de vieillesse","222"],["1939–1945","Seconde Guerre : plus d'un million de Canadiens servent","205, 206"],["1940","Assurance-chômage","221"]]},
 {id:"moderne",c:"--e6",a:1945,b:NOW,name:"Le Canada moderne",yrs:"1945 à aujourd'hui",
  txt:"Prospérité, programmes sociaux, alliances (ONU, OTAN, NORAD), Révolution tranquille, drapeau, Charte et libre-échange : le Canada prend son visage actuel.",
- ev:[["1947","Pétrole découvert en Alberta","214"],["1948","Les Canadiens d'origine japonaise obtiennent le vote","233"],["1949","Terre-Neuve-et-Labrador entre dans le Canada","185"],["1950–1953","Guerre de Corée","216"],["1960","Les Autochtones obtiennent le vote fédéral","234"],["années 1960","Révolution tranquille au Québec","228"],["1965","Drapeau à la feuille d'érable ; RPC et RRQ","375, 223"],["1967","Centenaire ; Ordre du Canada","400"],["1969","Loi sur les langues officielles","230"],["1980","Ô Canada devient l'hymne national","395"],["1982","Charte des droits et libertés","22"],["1988","Libre-échange avec les États-Unis","420"],["1994","ALENA avec le Mexique","421"],["1999","Création du Nunavut","186"],["2006","Les Québécois, une nation ; excuses pour la taxe d'entrée","103, 189"],["2008","Excuses pour les pensionnats","83"],["2021","Mary Simon, première gouverneure générale autochtone","269"],["2022","Charles III devient roi","2"]]}];
+ ev:[["1947","Pétrole découvert en Alberta","214"],["1948","Les Canadiens d'origine japonaise obtiennent le vote","233"],["1949","Terre-Neuve-et-Labrador entre dans le Canada","185"],["1950–1953","Guerre de Corée","216"],["1960","Les Autochtones obtiennent le vote fédéral","234"],["années 1960","Révolution tranquille au Québec","228"],["1965","Drapeau à la feuille d'érable ; RPC et RRQ","375, 223"],["1967","Centenaire ; Ordre du Canada","400"],["1969","Loi sur les langues officielles","230"],["1980","Ô Canada devient l'hymne national","395"],["1982","Charte des droits et libertés","22"],["1988","Libre-échange avec les États-Unis","420"],["1994","ALENA avec le Mexique","421"],["1999","Création du Nunavut","186"],["2006","Les Québécois, une nation ; excuses pour la taxe d'entrée","103, 189"],["2008","Excuses pour les pensionnats","83"],["2021","Mary Simon, première gouverneure générale autochtone","269"],["2022","Charles III devient roi","2"],["2025","Mark Carney devient premier ministre ; 343 circonscriptions à l'élection d'avril","511, 514"],["2026","Louise Arbour devient la 31e gouverneure générale, 8 juin","513"]]}];
 const A=ERAS[0].a,T=NOW-A,pct=e=>((e.b-e.a)/T*100).toFixed(2);
 document.getElementById("band").innerHTML=ERAS.map(e=>`<a href="#${e.id}" style="width:${pct(e)}%;background:var(${e.c})" title="${esc(e.name)} (${esc(e.yrs)})" aria-label="${esc(e.name)}"></a>`).join("");
 document.getElementById("ticks").innerHTML=[1497,1608,1763,1867,1945,NOW].map(y=>`<span style="left:${((y-A)/T*100).toFixed(2)}%">${y===NOW?"auj.":y}</span>`).join("");
@@ -167,7 +167,7 @@ const PEOPLE=[
 ["1215","Barons anglais et le roi Jean","Signent la Magna Carta (Grande Charte des libertés) en Angleterre","43, 44"],
 ["1497","Jean Cabot (John Cabot)","Premier à cartographier la côte atlantique du Canada","116"],
 ["1534–1542","Jacques Cartier","Premier à remonter le Saint-Laurent, voit les sites de Québec et Montréal","118"],
-["1608","Samuel de Champlain","Fonde la ville de Québec",""],
+["1608","Samuel de Champlain","Fonde la ville de Québec ; s'allie aux Algonquins, Montagnais et Hurons","549, 550"],
 ["1670","Le roi Charles II","Accorde ses droits exclusifs à la Compagnie de la Baie d'Hudson","128"],
 ["1690","Le comte de Frontenac","Refuse de rendre Québec : « par la bouche de mes canons »","144"],
 ["fin des années 1600","Pierre Le Moyne d'Iberville","Héros de la Nouvelle-France, victoires de la baie James aux Caraïbes","145"],
@@ -175,24 +175,31 @@ const PEOPLE=[
 ["1763","Le roi George III","Proclamation royale : garantit les droits territoriaux autochtones","81"],
 ["1775–1783","Sir Guy Carleton (Lord Dorchester)","Défend les Canadiens, repousse l'invasion américaine, supervise l'arrivée des loyalistes","146"],
 ["années 1780","Joseph Brant","Mène des milliers de Mohawks loyalistes au Canada","142"],
-["1791–1796","John Graves Simcoe","Premier lieutenant-gouverneur du Haut-Canada, fonde York (Toronto)","154"],
-["1812","Sir Isaac Brock","Défend le Haut-Canada pendant la guerre de 1812",""],
+["1791–1796","John Graves Simcoe","Premier lieutenant-gouverneur du Haut-Canada, fonde York (Toronto) ; agit contre l'esclavage (1793)","154, 555, 556"],
+["1812","Sir Isaac Brock","Prend Détroit, tué en défendant Queenston Heights","558"],
+["1813","Laura Secord","Marche 30 km pour prévenir les troupes britanniques d'une attaque américaine","557"],
 ["1815","Le duc de Wellington","Vainqueur de Napoléon ; envoie construire le canal Rideau, origine d'Ottawa","163"],
 ["1837–1838","Sir Étienne-Paschal Taché, Sir George-Étienne Cartier","Liés aux rébellions, deviennent ensuite Pères de la Confédération","164, 169"],
 ["1839","Lord Durham","Recommande d'unir le Haut et le Bas-Canada et le gouvernement responsable","211"],
 ["1847–1848","Joseph Howe","Mène le combat du gouvernement responsable en Nouvelle-Écosse",""],
+["1842","Sir William Logan","Fonde et dirige la Commission géologique du Canada ; le mont Logan porte son nom","537"],
 ["1848–1849","Lord Elgin","Gouverneur qui instaure le gouvernement responsable au Canada-Uni","172"],
 ["1848","Louis-Hippolyte La Fontaine (avec Robert Baldwin)","Premier chef d'un gouvernement responsable, défenseur du français","173"],
 ["1854","Alexander Roberts Dunn","Premier Canadien à recevoir la Croix de Victoria (guerre de Crimée)","403"],
+["1853","Mary Ann Shadd Cary","Première femme éditrice d'un journal au Canada, militante anti-esclavagiste","502"],
 ["1857","La reine Victoria","Choisit Ottawa comme capitale","445, 446"],
 ["1864","Sir Leonard Tilley","Propose le nom « Dominion du Canada », inspiré du psaume 72","182, 183"],
 ["1867","Sir John A. Macdonald","Père de la Confédération, premier premier ministre du Canada","188"],
 ["1869–1885","Louis Riel","Défend les Métis, « père du Manitoba » (1870)","187"],
 ["1874","Matthew Evans et Henry Woodward","Inventent une ampoule électrique, brevet vendu à Edison","246"],
 ["1876","Alexander Graham Bell","Invente le téléphone","243"],
+["1876","Dre Emily Stowe","Première femme médecin au Canada, fonde le mouvement pour le vote des femmes","503"],
 ["1879","Sir Sandford Fleming","Propose le système mondial des fuseaux horaires","245"],
 ["1891","James Naismith","Invente le basketball","240"],
 ["1896–1911","Sir Wilfrid Laurier","Premier PM canadien-français depuis la Confédération ; sur le billet de 5 $","190, 191"],
+["1906","Reginald Fessenden","Contribue à l'invention de la radio : premier message vocal sans fil","508"],
+["1915","John McCrae","Écrit le poème Au champ d'honneur (In Flanders Fields)","506"],
+["1917","Filip Konowal","Caporal né en Ukraine, décoré de la Croix de Victoria","507"],
 ["1917","Sir Arthur Currie","Général à Vimy, plus grand soldat canadien de la Première Guerre","195"],
 ["1920","Le Groupe des Sept","Peintres paysagistes canadiens","236"],
 ["1921","Sir Frederick Banting et Charles Best","Découvrent l'insuline","248"],
@@ -201,13 +208,18 @@ const PEOPLE=[
 ["XXe siècle","Sir Ernest MacMillan et Healey Willan","Musiciens reconnus au Canada et à l'étranger","235"],
 ["XXe siècle","Joseph-Armand Bombardier","Invente la motoneige","244"],
 ["1950","Dr John A. Hopps","Invente le premier stimulateur cardiaque","247"],
+["années 1950","Les Automatistes","Peintres de Montréal, pionniers de l'art abstrait moderne","510"],
 ["XXe siècle","Jean-Paul Riopelle","Peintre abstrait québécois","238"],
 ["1980","Terry Fox","Marathon de l'espoir pour la recherche sur le cancer","242"],
 ["1982","La reine Élisabeth II","Proclame la Loi constitutionnelle de 1982 et la Charte","56"],
 ["1986–2003","Denys Arcand","Cinéaste québécois primé à l'étranger","239"],
+["XXe siècle","Marjorie Turner-Bailey","Sprinteuse olympique, descendante des Loyalistes noirs","504"],
 ["1996","Donovan Bailey","Record du monde, deux médailles d'or aux Jeux d'Atlanta","241"],
+["1999","Mike Lazaridis et Jim Balsillie","Lancent le BlackBerry avec Research In Motion (RIM)","509"],
 ["2021","Mary Simon","Première gouverneure générale autochtone","269"],
-["2022","Le roi Charles III","Devient roi du Canada le 8 septembre","1, 2"]];
+["2022","Le roi Charles III","Devient roi du Canada le 8 septembre","1, 2"],
+["2025","Mark Carney","Devient premier ministre (libéral) le 14 mars 2025","511"],
+["2026","Louise Arbour","Ancienne juge de la Cour suprême, 31e gouverneure générale le 8 juin 2026","513"]];
 const pb=document.getElementById("people");
 pb.innerHTML=PEOPLE.map(([d,p,w,n])=>`<tr><td class="y" data-l="Date">${esc(d)}</td><td class="p" data-l="Personne">${esc(p)}</td><td data-l="Ce qu'il ou elle a fait">${esc(w)}</td><td class="n" data-l="nº">${esc(n)}</td></tr>`).join("");
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -225,7 +237,7 @@ const PROV=[
 ["Alberta","1905","Edmonton","Prairies","--e2","Plus grand producteur de pétrole et de gaz, depuis la découverte de 1947. Élevage et agriculture. Calgary est sa plus grande ville."],
 ["Saskatchewan","1905","Regina","Prairies","--e6","« Grenier du monde » et « province du blé ». Aussi riche en potasse et en pétrole."],
 ["Terre-Neuve-et-Labrador","1949","St. John's","Atlantique","--e5","Plus ancienne colonie de l'Empire britannique (1610), dernière province entrée. Son propre fuseau horaire. Pêche, pétrole en mer et hydroélectricité au Labrador."],
-["Nunavut","1999","Iqaluit","Nord","--e4","« Notre terre » en inuktitut. Créé à partir de l'est des Territoires du Nord-Ouest. Environ 85 % d'Inuits ; l'inuktitut est langue officielle et première langue dans les écoles. Capitale sur l'île de Baffin."]];
+["Nunavut","1999","Iqaluit","Nord","--e4","« Notre terre » en inuktitut. Iqaluit s'appelait Frobisher Bay ; les 19 députés gouvernent par consensus, sans partis. Créé à partir de l'est des Territoires du Nord-Ouest. Environ 85 % d'Inuits ; l'inuktitut est langue officielle et première langue dans les écoles. Capitale sur l'île de Baffin."]];
 document.getElementById("provs").innerHTML=PROV.map(([n,y,c,r,col,t])=>`<article class="pv" style="--c:var(${col})"><h3>${esc(n)}</h3><div class="meta"><span>Entrée : <b>${esc(y)}</b></span><span>Capitale : <b>${esc(c)}</b></span><span>${esc(r)}</span></div><p>${esc(t)}</p></article>`).join("");
 }
 </script>
