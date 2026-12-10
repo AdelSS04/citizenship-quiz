@@ -11,6 +11,11 @@ En ligne : <https://citizenship.adellajil.com>
 | `/` | Le quiz : modes, filtres, examen blanc, progression par thème, historique, liste des questions. `/?q=42` ouvre la question 42. |
 | `/revision` | La fiche de révision : tous les faits à retenir, recherche, mode « Cacher les réponses ». |
 | `/chronologie` | Le Canada dans le temps : époques, croissance du pays, personnages, provinces. |
+| `/questions` | Toutes les questions avec la réponse et l'explication. |
+| `/themes`, `/theme/<thème>` | Un cours court par thème, une série de 20 questions et la liste des questions du thème. |
+| `/examens`, `/examen/<n>` | Examens blancs numérotés de 20 questions en 30 minutes (`src/data/exams.ts`), meilleur score par examen. |
+| `/provinces`, `/province/<nom>` | Une fiche par province et territoire, avec les questions qui la citent. |
+| `/outils` | Calculatrice des 1 095 jours (`/calculateur-residence`), suivi de la demande (`/suivi-demande`), glossaire (`/glossaire`). |
 
 Chaque nº dans les deux guides est un lien vers la question dans le quiz.
 
@@ -37,7 +42,7 @@ src/
   lib/        logique sans React : progression (localStorage), filtres, recherche
   hooks/      état partagé de la progression, déroulement d'une série
   components/ layout (navigation), quiz, stats, revision, timeline, common
-  pages/      QuizPage, RevisionPage, TimelinePage
+  pages/      une page par adresse (QuizPage, ThemePage, ExamPage, CalculatorPage…)
 ```
 
 La progression est enregistrée dans le navigateur (localStorage), par numéro de question. La progression de l'ancienne version est reprise automatiquement à la première visite.
@@ -59,6 +64,8 @@ Indiquez la source, idéalement le guide officiel [Découvrir le Canada](https:/
 ## Déploiement
 
 Netlify construit le site à chaque push sur `main` (`netlify.toml` : `npm run build`, dossier `dist`). Les anciennes adresses `revision.html` et `chronologie.html` redirigent vers les nouvelles pages.
+
+Mesure d'audience : Cloudflare Web Analytics, sans témoin. Le site est créé par Terraform dans le dépôt `argocd-bootstrap` (`iac/cloudflare/definitions/prd_web_analytics.yaml`), qui donne le jeton public en sortie (`cloudflare_web_analytics_site_tokens`). Mettez-le dans la variable d'environnement Netlify `VITE_CF_BEACON_TOKEN` : la construction ajoute alors le script à chaque page et la mention dans le pied de page. Sans cette variable, aucun script n'est chargé.
 
 ## Licence
 

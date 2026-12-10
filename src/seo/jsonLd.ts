@@ -1,7 +1,10 @@
 import { QUESTIONS } from '../data/questions';
 import { faqWithCount } from '../data/examFaq';
 import { THEMES } from '../data/themes';
-import { AUTHOR, OG_IMAGE, REPO_URL, ROUTES, SITE_NAME, SITE_URL, type RouteMeta } from './site';
+import { APPLICATION_STEPS } from '../data/applicationSteps';
+import { GLOSSARY } from '../data/glossary';
+import { getProvinceBySlug } from '../data/provinceIndex';
+import { AUTHOR, breadcrumbOf, OG_IMAGE, REPO_URL, ROUTES, SITE_NAME, SITE_URL, type RouteMeta } from './site';
 
 type Json = Record<string, unknown>;
 
@@ -35,10 +38,7 @@ function author(): Json {
 function breadcrumb(route: RouteMeta): Json {
   return {
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: ROUTES[0].label, item: url('/') },
-      { '@type': 'ListItem', position: 2, name: route.label, item: url(route.path) },
-    ],
+    itemListElement: breadcrumbOf(route).map((r, k) => ({ '@type': 'ListItem', position: k + 1, name: r.label, item: url(r.path) })),
   };
 }
 
@@ -101,6 +101,58 @@ function quiz(): Json {
   };
 }
 
+/** Extra properties of the page node, by kind of page. */
+function mainEntityOf(route: RouteMeta): Json {
+  switch (route.chunk) {
+    case 'ThemePage':
+      return {
+        mainEntity: {
+          '@type': 'LearningResource',
+          name: route.label,
+          learningResourceType: 'Cours',
+          educationalLevel: learning.educationalLevel,
+          isAccessibleForFree: true,
+          isBasedOn: GUIDE,
+          audience: learning.audience,
+        },
+      };
+    case 'GlossaryPage':
+      return {
+        mainEntity: {
+          '@type': 'DefinedTermSet',
+          name: 'Glossaire de la citoyenneté canadienne',
+          inLanguage: 'fr-CA',
+          hasDefinedTerm: GLOSSARY.map((t) => ({ '@type': 'DefinedTerm', name: t.term, alternateName: t.en, description: t.definition })),
+        },
+      };
+    case 'CalculatorPage':
+      return {
+        mainEntity: {
+          '@type': 'WebApplication',
+          name: 'Calculatrice des 1 095 jours',
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Tous',
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
+        },
+      };
+    case 'TrackerPage':
+      return {
+        mainEntity: {
+          '@type': 'HowTo',
+          name: 'Les étapes de la demande de citoyenneté canadienne',
+          step: APPLICATION_STEPS.map((s, k) => ({ '@type': 'HowToStep', position: k + 1, name: s.title, text: s.text })),
+        },
+      };
+    case 'ProvincePage': {
+      const p = getProvinceBySlug(route.path.split('/').pop() ?? '');
+      return p ? { about: { '@type': 'AdministrativeArea', name: p.name, containedInPlace: { '@type': 'Country', name: 'Canada' } } } : {};
+    }
+    default:
+      return { about: learning.about, isBasedOn: GUIDE };
+  }
+}
+
 /** JSON-LD graph for a route (pre-rendered into its <head>). */
 export function jsonLdFor(path: string): Json {
   const route = ROUTES.find((r) => r.path === path);
@@ -108,7 +160,7 @@ export function jsonLdFor(path: string): Json {
   if (route) {
     if (path === '/') graph.push(page(route, 'WebPage', { mainEntity: { '@type': 'LearningResource', name: SITE_NAME, ...learning } }), faqPage());
     else if (path === '/questions') graph.push(page(route, 'WebPage', { mainEntity: { '@id': `${SITE_URL}/questions#quiz` } }), quiz(), breadcrumb(route));
-    else graph.push(page(route, 'WebPage', { about: learning.about, isBasedOn: GUIDE }), breadcrumb(route));
+    else graph.push(page(route, 'WebPage', mainEntityOf(route)), breadcrumb(route));
   }
   return { '@context': 'https://schema.org', '@graph': graph };
 }
