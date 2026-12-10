@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   emptyProgress,
   loadProgress,
@@ -24,9 +24,15 @@ interface ProgressApi {
 const ProgressContext = createContext<ProgressApi | null>(null);
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [progress, setProgress] = useState<Progress>(() => loadProgress());
+  // Pages are pre-rendered with empty progress; the saved progress is read after hydration, before the first paint,
+  // so the server HTML and the first client render match.
+  const [progress, setProgress] = useState<Progress>(emptyProgress);
+  const initial = useRef(progress);
+  useLayoutEffect(() => setProgress(loadProgress()), []);
 
-  useEffect(() => saveProgress(progress), [progress]);
+  useEffect(() => {
+    if (progress !== initial.current) saveProgress(progress);
+  }, [progress]);
 
   // Keep several open tabs in step.
   useEffect(() => {

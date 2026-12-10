@@ -1,4 +1,5 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { QUESTIONS } from '../../data/questions';
 import { isStarred, statusOf, type Progress, type QuestionStatus } from '../../lib/progress';
 import { matches } from '../../lib/text';
@@ -6,6 +7,9 @@ import { SearchField } from '../common/SearchField';
 import styles from './stats.module.css';
 
 type ListFilter = 'any' | QuestionStatus | 'star';
+
+/** Rows rendered at first; the rest come in pages so the 619 rows do not all weigh on the first paint. */
+export const PAGE_SIZE = 40;
 
 const FILTERS: { value: ListFilter; label: string }[] = [
   { value: 'any', label: 'Tous les statuts' },
@@ -20,6 +24,8 @@ export function QuestionBrowser({ progress, onOpen }: { progress: Progress; onOp
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<ListFilter>('any');
   const deferredQuery = useDeferredValue(query);
+  const [shown, setShown] = useState(PAGE_SIZE);
+  useEffect(() => setShown(PAGE_SIZE), [filter, deferredQuery]);
 
   const items = useMemo(
     () =>
@@ -50,7 +56,7 @@ export function QuestionBrowser({ progress, onOpen }: { progress: Progress; onOp
         <p className={styles.empty}>Aucune question trouvée.</p>
       ) : (
         <ul className={styles.list}>
-          {items.map((q) => {
+          {items.slice(0, shown).map((q) => {
             const p = progress.questions[q.id];
             const status = statusOf(progress, q.id);
             const attempts = p ? p.correct + p.wrong : 0;
@@ -70,6 +76,14 @@ export function QuestionBrowser({ progress, onOpen }: { progress: Progress; onOp
           })}
         </ul>
       )}
+      <div className={styles.more}>
+        {shown < items.length && (
+          <button type="button" onClick={() => setShown((n) => n + PAGE_SIZE * 5)}>
+            Afficher plus ({items.length - shown} restantes)
+          </button>
+        )}
+        <Link to="/questions">Toutes les questions et leurs réponses →</Link>
+      </div>
     </section>
   );
 }

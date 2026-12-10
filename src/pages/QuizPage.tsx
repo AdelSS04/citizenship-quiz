@@ -6,9 +6,10 @@ import { createSession, score, sessionReducer, type QuizSession, type SessionAct
 import { useProgress } from '../hooks/ProgressContext';
 import { buildPool, EXAM_MINUTES, EXAM_SIZE } from '../lib/pool';
 import { totals, type Progress, type QuizMode } from '../lib/progress';
-import { shuffle } from '../lib/random';
+import { seededRandom, shuffle } from '../lib/random';
 import { PageHero } from '../components/layout/PageHero';
 import { EmptyState } from '../components/quiz/EmptyState';
+import { ExamFaq } from '../components/quiz/ExamFaq';
 import { ModeTabs } from '../components/quiz/ModeTabs';
 import { QuestionCard } from '../components/quiz/QuestionCard';
 import { QuizFilters, type Filters } from '../components/quiz/QuizFilters';
@@ -42,7 +43,11 @@ export function QuizPage() {
   const [filters, setFilters] = useState<Filters>({ shuffle: false, theme: null, answered: 'any' });
   const [session, setSession] = useState<QuizSession>(() => {
     const q = questionParam(params);
-    return q ? createSession('single', 'all', [q]) : newSession('all', { shuffle: false, theme: null, answered: 'any' }, progress);
+    if (q) return createSession('single', 'all', [q]);
+    // The first question is in the pre-rendered HTML: its option order must be the same on the server and in the
+    // browser, so it is shuffled from its id. The others are shuffled at random as usual.
+    const first = newSession('all', { shuffle: false, theme: null, answered: 'any' }, progress);
+    return { ...first, orders: first.orders.map((o, k) => (k === 0 ? shuffle([0, 1, 2, 3], seededRandom(first.ids[0])) : o)) };
   });
   const cardRef = useRef<HTMLDivElement>(null);
   const scoredExam = useRef<number | null>(null);
@@ -167,6 +172,7 @@ export function QuizPage() {
         <ThemeProgress progress={progress} />
         <SessionHistory sessions={progress.sessions} />
         <QuestionBrowser progress={progress} onOpen={openQuestion} />
+        <ExamFaq />
         <ResetProgress onReset={reset} />
       </div>
     </main>
