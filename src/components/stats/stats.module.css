@@ -1,0 +1,264 @@
+.section {
+  padding: 34px 0 10px;
+}
+
+.section > h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  margin-bottom: 14px;
+}
+
+/* ---------- theme progress ---------- */
+.themes {
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr) auto;
+  gap: 12px;
+  align-items: center;
+  font-size: 15px;
+}
+
+.track {
+  height: 12px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+  display: flex;
+}
+
+.track i {
+  display: block;
+  height: 100%;
+}
+
+.mastered {
+  background: var(--ok);
+}
+
+.missed {
+  background: var(--red);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+}
+
+.legend span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+  background: var(--c);
+}
+
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .row .track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+/* ---------- history ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.kpi b {
+  display: block;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.kpi span {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 110px;
+  padding-top: 8px;
+  border-bottom: 1.5px solid var(--line);
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.chart i {
+  flex: 1 1 0;
+  max-width: 28px;
+  border-radius: 4px 4px 0 0;
+  background: var(--red);
+}
+
+.chart i.pass {
+  background: var(--ok);
+}
+
+.passLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed var(--mute);
+}
+
+.passLine span {
+  position: absolute;
+  right: 0;
+  top: -18px;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.tableWrap {
+  max-height: 340px;
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table th,
+.table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.table .r {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- question browser ---------- */
+.tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+  max-height: 520px;
+  overflow: auto;
+  padding: 0 4px 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 15px;
+  min-height: 44px;
+}
+
+.item:hover {
+  border-color: var(--ink);
+}
+
+.itemNum {
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+  width: 2.6em;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.dot.right {
+  background: var(--ok);
+}
+
+.dot.wrong {
+  background: var(--red);
+}
+
+.score {
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.empty {
+  color: var(--mute);
+  padding: 16px 0;
+}
+
+/* ---------- reset ---------- */
+.reset {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.btn {
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 10px 18px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.danger {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}

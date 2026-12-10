@@ -1,0 +1,120 @@
+/* Design tokens and base styles. Look: a red-and-white study booklet; dark mode follows the system. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f3ef, #141213);
+  --card: light-dark(#fff, #1f1c1d);
+  --ink: light-dark(#1b1718, #f1ecea);
+  --mute: light-dark(#6b6264, #a79e9f);
+  --line: light-dark(#e4ddd8, #352f30);
+  --red: light-dark(#c8102e, #ff5468);
+  --red-bg: light-dark(#fde8ea, #3a1a1f);
+  --flag: #c8102e;
+  --ok: light-dark(#1d7a4c, #5fd49a);
+  --ok-bg: light-dark(#e4f4ea, #15301f);
+  --star: #e0a100;
+  --e1: #e5734a;
+  --e2: #2b5ea7;
+  --e3: #c8102e;
+  --e4: #2f7d5b;
+  --e5: #6b4fa0;
+  --e6: #d9a400;
+  --radius: 14px;
+  --wrap: 1040px;
+  --font: 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 72px;
+}
+
+/* Room for the sticky navigation and section chips. */
+@media (min-width: 900px) {
+  html {
+    scroll-padding-top: 124px;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  text-wrap: balance;
+  margin: 0;
+}
+
+a {
+  color: var(--red);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+input,
+select {
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  min-height: 44px;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 max(4vw, 16px);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

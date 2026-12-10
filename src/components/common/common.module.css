@@ -1,0 +1,93 @@
+.refs {
+  color: var(--mute);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.refs a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, var(--mute) 50%, transparent);
+  text-underline-offset: 2px;
+}
+
+.refs a:hover {
+  color: var(--red);
+}
+
+.strong {
+  font-weight: 800;
+}
+
+/* Hide-answers mode: the words to remember are masked until clicked. */
+.masked {
+  font-weight: 800;
+  background: var(--ink);
+  color: transparent;
+  border: 0;
+  padding: 0 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  user-select: none;
+}
+
+.search {
+  flex: 1 1 240px;
+  width: 100%;
+}
+
+.pill {
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 9px 16px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.pill[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.toc {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 10px 0 12px;
+  background: var(--bg);
+}
+
+@media (min-width: 900px) {
+  .toc {
+    position: sticky;
+    top: 56px;
+    z-index: 5;
+  }
+}
+
+.toc a {
+  flex: none;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media print {
+  .toc {
+    display: none;
+  }
+  .masked {
+    background: none;
+    color: inherit;
+  }
+}
