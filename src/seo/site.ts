@@ -48,7 +48,7 @@ export interface RouteMeta {
   /** Path of the parent page in the breadcrumb, when it is not the home page. */
   parent?: string;
   chunk?: PageChunk;
-  /** Left out of llms.txt (pages that repeat one pattern, such as the numbered exams). */
+  /** Left out of llms.txt: pages that repeat one pattern (the numbered exams) or that are the full answer key. */
   hideFromLlms?: boolean;
 }
 
@@ -135,6 +135,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Questions et réponses',
     priority: 0.9,
     chunk: 'QuestionsPage',
+    hideFromLlms: true,
   },
   {
     path: '/provinces',
