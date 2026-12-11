@@ -14,6 +14,7 @@ export function StudyLinks({ total }: { total: number }) {
       <div className={styles.studyLinks}>
         <Link to="/revision">Fiche de révision →</Link>
         <Link to="/chronologie">Le Canada dans le temps →</Link>
+        <Link to="/questions">Questions et réponses →</Link>
       </div>
     </section>
   );

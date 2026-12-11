@@ -238,6 +238,32 @@
   padding: 16px 0;
 }
 
+/* ---------- list paging ---------- */
+.more {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.more button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.more button:hover {
+  border-color: var(--ink);
+}
+
 /* ---------- reset ---------- */
 .reset {
   display: flex;
