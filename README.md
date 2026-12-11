@@ -63,9 +63,9 @@ Indiquez la source, idéalement le guide officiel [Découvrir le Canada](https:/
 
 ## Déploiement
 
-Netlify construit le site à chaque push sur `main` (`netlify.toml` : `npm run build`, dossier `dist`). Les anciennes adresses `revision.html` et `chronologie.html` redirigent vers les nouvelles pages.
+GitHub Actions (`.github/workflows/ci.yml`) teste et construit chaque push, puis déploie sur Netlify avec la CLI : `main` en production, chaque pull request en aperçu (`pr-<numéro>--<site>.netlify.app`). Netlify ne construit plus depuis Git. Le secret `NETLIFY_AUTH_TOKEN` et les variables `NETLIFY_SITE_ID` et `VITE_CF_BEACON_TOKEN` du dépôt sont écrits par Terraform dans `argocd-bootstrap` (`iac/netlify`, `iac/cloudflare`) : ne les modifiez pas à la main. `netlify.toml` garde les redirections et les en-têtes. Les anciennes adresses `revision.html` et `chronologie.html` redirigent vers les nouvelles pages.
 
-Mesure d'audience : Cloudflare Web Analytics, sans témoin. Le site est créé par Terraform dans le dépôt `argocd-bootstrap` (`iac/cloudflare/definitions/prd_web_analytics.yaml`), qui donne le jeton public en sortie (`cloudflare_web_analytics_site_tokens`). Mettez-le dans la variable d'environnement Netlify `VITE_CF_BEACON_TOKEN` : la construction ajoute alors le script à chaque page et la mention dans le pied de page. Sans cette variable, aucun script n'est chargé.
+Mesure d'audience : Cloudflare Web Analytics, sans témoin. Le site est créé par Terraform dans le dépôt `argocd-bootstrap` (`iac/cloudflare/definitions/prd_web_analytics.yaml`), qui donne le jeton public en sortie (`cloudflare_web_analytics_site_tokens`). Terraform l'écrit dans la variable `VITE_CF_BEACON_TOKEN` de ce dépôt ; la construction de production ajoute alors le script à chaque page et la mention dans le pied de page. Sans cette variable, aucun script n'est chargé.
 
 ## Licence
 

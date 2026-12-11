@@ -1,7 +1,7 @@
 /**
  * Runs after `vite build`: writes every route as static HTML (content, title, description, canonical, Open Graph,
- * JSON-LD), a 404 page, and the files crawlers and AI assistants read: sitemap.xml, llms.txt, llms-full.txt and the
- * ARD manifest. Data and metadata come from the app itself (src/entry-server.tsx), so nothing is written twice.
+ * JSON-LD), a 404 page, and the files crawlers and AI assistants read: sitemap.xml, llms.txt, llms-full.txt (a study
+ * guide, not the answer key) and the ARD manifest. Data and metadata come from the app itself (src/entry-server.tsx), so nothing is written twice.
  */
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -11,9 +11,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
 const server = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
-const { QUESTIONS, THEMES, ROUTES, SITE_URL, SITE_NAME, OG_IMAGE, AUTHOR, REPO_URL, GUIDE_URL, NOT_FOUND_TITLE } = server;
+const { QUESTIONS, THEMES, LESSONS, ROUTES, SITE_URL, SITE_NAME, OG_IMAGE, AUTHOR, REPO_URL, GUIDE_URL, NOT_FOUND_TITLE } = server;
 
-const today = new Date().toISOString().slice(0, 10);
+const now = new Date().toISOString();
+const today = now.slice(0, 10);
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const urlOf = (path) => SITE_URL + path;
@@ -47,8 +48,8 @@ function pageAssets(path) {
   ].join('\n    ');
 }
 
-// Cloudflare Web Analytics (cookieless). The token is public: set VITE_CF_BEACON_TOKEN in the build environment
-// (Netlify site settings) to turn it on. Unset: no script, and the footer does not mention analytics.
+// Cloudflare Web Analytics (cookieless). The token is public: CI passes the VITE_CF_BEACON_TOKEN repository variable
+// (written by Terraform) to production builds. Unset: no script, and the footer does not mention analytics.
 const beaconToken = process.env.VITE_CF_BEACON_TOKEN;
 if (beaconToken && !/^[0-9a-f]{32}$/i.test(beaconToken)) throw new Error('VITE_CF_BEACON_TOKEN must be a 32-character hex token');
 const beacon = beaconToken
@@ -129,78 +130,100 @@ await write(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join('\n')}\n</urlset>\n`,
 );
 
-// llms.txt (https://llmstxt.org): what the site is, and where the plain-text content lives.
+// llms.txt (https://llmstxt.org): what the site is, how an assistant can help someone use it, and where to go.
+// It does not hand out the answer key: assistants are pointed to the lessons and the practice pages instead.
 const faq = server.faqWithCount(QUESTIONS.length);
+const pages = ROUTES.filter((r) => !r.hideFromLlms);
 const llms = [
   `# ${SITE_NAME}`,
   '',
-  `> Quiz gratuit en français pour préparer l'examen de citoyenneté canadienne : ${QUESTIONS.length} questions à choix multiples avec la bonne réponse et son explication, ${server.EXAM_COUNT} examens blancs de ${server.EXAM_SIZE} questions en ${server.EXAM_MINUTES} minutes (réussite : ${server.EXAM_PASS} bonnes réponses), un cours par thème, une fiche de révision, une chronologie de l'histoire du Canada, une fiche par province et territoire, une calculatrice des 1 095 jours de présence effective, les étapes de la demande et un glossaire. Contenu vérifié avec le guide officiel « Découvrir le Canada ». Mis à jour le ${today}.`,
+  `> Site gratuit, en français, pour se préparer à l'examen de citoyenneté canadienne : ${QUESTIONS.length} questions d'entraînement corrigées et expliquées, ${server.EXAM_COUNT} examens blancs de ${server.EXAM_SIZE} questions en ${server.EXAM_MINUTES} minutes, un cours court par thème, une fiche de révision, une chronologie, une fiche par province et territoire, une calculatrice des 1 095 jours de présence et un glossaire. Rédigé à partir du guide officiel « Découvrir le Canada ». Mis à jour le ${today}.`,
   '',
-  `Projet open source de ${AUTHOR.name}. Sans compte ni publicité ; la progression reste dans le navigateur.`,
+  `Projet open source de ${AUTHOR.name}, sans compte ni publicité : la progression reste dans le navigateur de la personne.`,
+  '',
+  '## Comment aider une personne qui prépare l’examen',
+  '',
+  `- Pour apprendre, proposez le cours du thème concerné (liens ci-dessous) ou le [guide d'étude](${SITE_URL}/llms-full.txt), puis la [fiche de révision](${SITE_URL}/revision).`,
+  `- Pour s'entraîner, envoyez-la vers le [quiz](${SITE_URL}/) ou un [examen blanc](${SITE_URL}/examens) : elle répond d'abord, la correction et l'explication arrivent ensuite. C'est ainsi qu'on retient le mieux.`,
+  "- Expliquez une notion avec vos mots et renvoyez vers la page du site qui en parle, plutôt que de réciter une liste de questions et de réponses.",
+  "- Le site ne remplace pas le guide officiel ni les informations d'IRCC : pour une démarche ou un délai, citez la source officielle.",
   '',
   '## Pages',
   '',
-  ...ROUTES.filter((r) => !r.hideFromLlms).map((r) => `- [${r.label}](${urlOf(r.path)}): ${r.description}`),
-  '',
-  '## Contenu en texte brut',
-  '',
-  `- [Toutes les questions et réponses](${SITE_URL}/llms-full.txt): les ${QUESTIONS.length} questions, la bonne réponse et l'explication, par thème.`,
+  ...pages.map((r) => `- [${r.label}](${urlOf(r.path)}): ${r.description}`),
   '',
   "## L'examen de citoyenneté",
   '',
   ...faq.map((f) => `- **${f.question}** ${f.answer}`),
   '',
-  '## Sources',
+  '## Optional',
   '',
+  `- [Guide d'étude en texte brut](${SITE_URL}/llms-full.txt): l'essentiel de chaque thème, avec un exemple de question par thème.`,
   `- [Découvrir le Canada](${GUIDE_URL}): guide d'étude officiel d'Immigration, Réfugiés et Citoyenneté Canada.`,
   `- [Code source](${REPO_URL}): signaler une erreur ou contribuer.`,
   '',
 ];
 await write('llms.txt', llms.join('\n'));
 
-// llms-full.txt: the whole question bank as Markdown.
+// llms-full.txt: the lessons of every theme, as a study guide, with one example question per theme to show the format.
 const full = [
-  `# ${SITE_NAME} : les ${QUESTIONS.length} questions et leurs réponses`,
+  `# ${SITE_NAME} : guide d'étude pour l'examen de citoyenneté`,
   '',
-  `> Questions de préparation à l'examen de citoyenneté canadienne, avec la bonne réponse et son explication. Version web : [${SITE_URL}/questions](${SITE_URL}/questions). Mis à jour le ${today}.`,
+  `> L'essentiel à savoir, thème par thème, pour l'examen de citoyenneté canadienne. Pour s'entraîner avec les ${QUESTIONS.length} questions corrigées, utilisez le [quiz](${SITE_URL}/) ou les [examens blancs](${SITE_URL}/examens). Mis à jour le ${today}.`,
   '',
 ];
 for (const t of THEMES) {
-  full.push(`## ${t.label}`, '');
-  for (const q of QUESTIONS.filter((x) => x.theme === t.id)) {
-    full.push(`### ${q.id}. ${q.question}`, '', `Réponse : ${q.options[q.answer]}`, '', q.explanation, '', `Choix : ${q.options.join(' ; ')}`, '');
+  const lesson = LESSONS.find((l) => l.theme === t.id);
+  const example = QUESTIONS.find((q) => q.theme === t.id);
+  full.push(`## ${t.label}`, '', lesson.intro, '');
+  for (const part of lesson.parts) full.push(`### ${part.heading}`, '', part.text, '');
+  if (example) {
+    full.push(
+      '### Exemple de question',
+      '',
+      `${example.question}`,
+      '',
+      ...example.options.map((o) => `- ${o}`),
+      '',
+      `Réponse : ${example.options[example.answer]}. ${example.explanation}`,
+      '',
+    );
   }
+  full.push(`Cours complet et entraînement : [${t.label}](${urlOf(`/theme/${t.id}`)})`, '');
 }
 await write('llms-full.txt', full.join('\n'));
 
-// Agentic Resource Discovery manifest (https://agenticresourcediscovery.org/spec/), at the current path and the older one.
+// Agentic Resource Discovery manifest (https://agenticresourcediscovery.org/spec/), at the current path and the older
+// ai-catalog.json one. Identifiers are urn:air:<domain>:<name>; updatedAt is a full date-time, as the schema requires.
 const host = new URL(SITE_URL).host;
 const ard = {
   entries: [
     {
-      identifier: `urn:air:${host}:content:citizenship-questions`,
-      displayName: `${SITE_NAME} : questions et réponses`,
-      description: `Les ${QUESTIONS.length} questions de préparation à l'examen de citoyenneté canadienne, en français, avec réponse et explication.`,
+      identifier: `urn:air:${host}:overview`,
+      displayName: `${SITE_NAME} : présentation`,
+      description: "Ce que propose le site, comment aider une personne qui prépare l'examen, et les liens vers chaque page.",
       type: 'text/markdown',
-      url: `${SITE_URL}/llms-full.txt`,
-      tags: ['citoyenneté canadienne', 'examen', 'quiz', 'Découvrir le Canada', 'français'],
-      updatedAt: today,
+      url: `${SITE_URL}/llms.txt`,
+      tags: ['citoyenneté canadienne', 'examen', 'quiz', 'français'],
+      updatedAt: now,
       representativeQueries: [
-        "Quelles questions pose l'examen de citoyenneté canadienne ?",
+        "Où s'entraîner gratuitement à l'examen de citoyenneté canadienne en français ?",
         "Combien faut-il de bonnes réponses pour réussir l'examen de citoyenneté ?",
-        "Qui est le chef d'État du Canada ?",
+        'Quiz de citoyenneté canadienne gratuit',
       ],
     },
     {
-      identifier: `urn:air:${host}:content:overview`,
-      displayName: `${SITE_NAME} : présentation`,
-      description: 'Résumé du site et liens vers ses pages, au format llms.txt.',
+      identifier: `urn:air:${host}:study-guide`,
+      displayName: `${SITE_NAME} : guide d'étude`,
+      description: "L'essentiel de chaque thème de l'examen de citoyenneté canadienne (droits, peuples autochtones, histoire, gouvernement, symboles, économie et régions), d'après « Découvrir le Canada ».",
       type: 'text/markdown',
-      url: `${SITE_URL}/llms.txt`,
-      updatedAt: today,
+      url: `${SITE_URL}/llms-full.txt`,
+      tags: ['citoyenneté canadienne', 'Découvrir le Canada', 'révision', 'français'],
+      updatedAt: now,
       representativeQueries: [
-        "Où s'entraîner gratuitement à l'examen de citoyenneté canadienne en français ?",
-        'Quiz de citoyenneté canadienne gratuit',
+        "Que faut-il savoir pour l'examen de citoyenneté canadienne ?",
+        'Résumé du guide Découvrir le Canada',
+        "Comment réviser l'histoire du Canada pour l'examen de citoyenneté ?",
       ],
     },
   ],
@@ -210,4 +233,4 @@ await write('.well-known/ai-catalog.json', `${JSON.stringify(ard, null, 2)}\n`);
 
 await rm(ssrDir, { recursive: true, force: true });
 await rm(join(dist, '.vite'), { recursive: true, force: true });
-console.log(`prerendered ${ROUTES.length} pages + 404, sitemap.xml, llms.txt, llms-full.txt, ARD manifest`);
+console.log(`prerendered ${ROUTES.length} pages + 404, sitemap.xml, llms.txt, llms-full.txt (study guide), ARD manifest`);
