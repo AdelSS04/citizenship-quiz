@@ -4,6 +4,7 @@ import type { Question } from '../../data/types';
 import type { QuestionProgress } from '../../lib/progress';
 import type { QuizSession } from '../../hooks/quizSession';
 import { ExamTimer } from './ExamTimer';
+import { ReportQuestion } from './ReportQuestion';
 import styles from './quiz.module.css';
 
 const KEYS = ['A', 'B', 'C', 'D'];
@@ -33,7 +34,7 @@ export function QuestionCard({ session, question, stats, onPick, onPrev, onNext,
   // Keyboard: 1–4 or A–D to answer, Enter for the next question.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLElement && e.target.matches('input, select, textarea')) return;
+      if (e.target instanceof HTMLElement && (e.target.matches('input, select, textarea') || e.target.closest('[data-no-shortcuts]'))) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toUpperCase();
       const idx = '1234'.includes(k) ? '1234'.indexOf(k) : KEYS.indexOf(k);
@@ -113,6 +114,7 @@ export function QuestionCard({ session, question, stats, onPick, onPrev, onNext,
           </div>
         )}
       </div>
+      {revealed && <ReportQuestion key={question.id} question={question} />}
 
       <div className={styles.actions}>
         <button type="button" className={`${styles.btn} ${styles.ghost}`} disabled={session.pos === 0} onClick={onPrev}>
