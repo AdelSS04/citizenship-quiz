@@ -8,7 +8,7 @@ import styles from './stats.module.css';
 
 type ListFilter = 'any' | QuestionStatus | 'star';
 
-/** Rows rendered at first; the rest come in pages so the 619 rows do not all weigh on the first paint. */
+/** Rows rendered at first; the rest come in pages so the 600+ rows do not all weigh on the first paint. */
 export const PAGE_SIZE = 40;
 
 const FILTERS: { value: ListFilter; label: string }[] = [

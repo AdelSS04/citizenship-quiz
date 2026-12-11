@@ -25,6 +25,8 @@ export interface SessionRecord {
   mode: QuizMode;
   /** Theme label the session was filtered on, if any. */
   theme?: string;
+  /** Number of the fixed mock exam (/examen/N), if it was one. */
+  exam?: number;
   correct: number;
   answered: number;
 }
@@ -98,6 +100,16 @@ export function totals(progress: Progress, ids: Iterable<number>): Totals {
     attempts += p.correct + p.wrong;
   }
   return { answered, mastered, toReview, starred, accuracy: attempts ? right / attempts : null };
+}
+
+/** Best score of each numbered mock exam (/examen/N) taken on this device. */
+export function bestExamScores(sessions: readonly SessionRecord[]): Map<number, number> {
+  const best = new Map<number, number>();
+  for (const s of sessions) {
+    if (s.mode !== 'exam' || !s.exam) continue;
+    best.set(s.exam, Math.max(best.get(s.exam) ?? 0, s.correct));
+  }
+  return best;
 }
 
 /* ---------- storage ---------- */

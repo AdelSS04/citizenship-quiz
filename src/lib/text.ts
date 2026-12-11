@@ -51,3 +51,10 @@ export function expandRefs(refs: string): number[] {
     return Array.from({ length: b - a + 1 }, (_, k) => a + k);
   });
 }
+
+/** URL slug: "Île-du-Prince-Édouard" → "ile-du-prince-edouard". */
+export function slugify(text: string): string {
+  return normalize(text)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
