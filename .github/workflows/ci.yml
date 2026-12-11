@@ -1,5 +1,10 @@
 name: CI
 
+# Tests and builds every push and pull request, then deploys to Netlify with the CLI:
+# main goes to production, a pull request from this repository gets a preview at pr-<number>--<site>.netlify.app.
+# NETLIFY_AUTH_TOKEN (secret), NETLIFY_SITE_ID and VITE_CF_BEACON_TOKEN (variables) are written to this repository
+# by Terraform in argocd-bootstrap (iac/netlify and iac/cloudflare). Netlify itself no longer builds from Git.
+
 on:
   pull_request:
   push:
@@ -7,6 +12,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -20,3 +29,44 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          # Analytics only on the production site, so previews do not count as visits.
+          VITE_CF_BEACON_TOKEN: ${{ github.event_name == 'push' && vars.VITE_CF_BEACON_TOKEN || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          include-hidden-files: true # dist/.well-known
+          retention-days: 3
+
+  deploy:
+    needs: build
+    # Skipped until Terraform has written the site ID, and for pull requests from forks (no secrets there).
+    if: vars.NETLIFY_SITE_ID != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      # netlify.toml (redirects, headers) is read from the checkout; the site itself comes from the build artifact.
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: deploy
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          PROD: ${{ github.event_name == 'push' }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          MESSAGE: ${{ github.event_name == 'push' && github.sha || format('PR {0} {1}', github.event.pull_request.number, github.event.pull_request.head.sha) }}
+        run: |
+          if [[ "$PROD" == "true" ]]; then target=(--prod); else target=(--alias "pr-$PR_NUMBER"); fi
+          npx --yes netlify-cli@27 deploy --no-build --dir dist "${target[@]}" --message "$MESSAGE" --json > deploy.json
+          url=$(node -p "const d=require('./deploy.json'); d.url || d.deploy_url")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed to $url" >> "$GITHUB_STEP_SUMMARY"
