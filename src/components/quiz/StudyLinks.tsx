@@ -7,14 +7,17 @@ export function StudyLinks({ total }: { total: number }) {
       <div>
         <h2 id="study-title">Réviser autrement</h2>
         <p>
-          Tous les faits à retenir des {total} questions sur une seule page, avec les dates, les capitales, les fêtes et
-          les pièges. Et l'histoire dans l'ordre : les époques, les personnages et chaque province.
+          Un cours court par thème, des examens blancs chronométrés, tous les faits à retenir des {total} questions sur
+          une page, et l'histoire dans l'ordre : les époques, les personnages et chaque province.
         </p>
       </div>
       <div className={styles.studyLinks}>
+        <Link to="/themes">Cours par thème →</Link>
+        <Link to="/examens">Examens blancs →</Link>
         <Link to="/revision">Fiche de révision →</Link>
         <Link to="/chronologie">Le Canada dans le temps →</Link>
         <Link to="/questions">Questions et réponses →</Link>
+        <Link to="/calculateur-residence">Calculatrice des 1 095 jours →</Link>
       </div>
     </section>
   );

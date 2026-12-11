@@ -8,6 +8,7 @@ export { QUESTIONS } from './data/questions';
 export { THEMES } from './data/themes';
 export { faqWithCount, OFFICIAL_TEST_URL } from './data/examFaq';
 export { EXAM_MINUTES, EXAM_PASS, EXAM_SIZE } from './lib/pool';
+export { EXAM_COUNT } from './data/exams';
 export { jsonLdFor } from './seo/jsonLd';
 export { AUTHOR, NOT_FOUND_TITLE, OG_IMAGE, REPO_URL, ROUTES, SITE_NAME, SITE_URL } from './seo/site';
 export { GUIDE_URL } from './components/layout/SiteFooter';

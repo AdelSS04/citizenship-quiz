@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Crumbs } from './Crumbs';
 import styles from './layout.module.css';
 
 interface PageHeroProps {
@@ -13,6 +14,7 @@ export function PageHero({ title, intro, children }: PageHeroProps) {
   return (
     <header className={styles.hero}>
       <div className="wrap">
+        <Crumbs />
         <h1>{title}</h1>
         {intro && <p>{intro}</p>}
         {children}

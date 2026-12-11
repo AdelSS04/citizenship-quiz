@@ -24,9 +24,9 @@ const preload = fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="fo
 
 // A lazy page's CSS normally arrives with its JS chunk; link it in that page's HTML so the content is styled at once.
 const manifest = JSON.parse(await readFile(join(dist, '.vite', 'manifest.json'), 'utf8'));
-const LAZY_PAGES = { '/revision': 'RevisionPage', '/chronologie': 'TimelinePage', '/questions': 'QuestionsPage' };
+const CHUNKS = new Map(ROUTES.map((r) => [r.path, r.chunk]));
 function pageAssets(path) {
-  const name = LAZY_PAGES[path];
+  const name = CHUNKS.get(path);
   if (!name) return '';
   const entry = manifest[`src/pages/${name}.tsx`];
   if (!entry) throw new Error(`src/pages/${name}.tsx is missing from the Vite manifest`);
@@ -46,6 +46,14 @@ function pageAssets(path) {
     ...[...js].map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`),
   ].join('\n    ');
 }
+
+// Cloudflare Web Analytics (cookieless). The token is public: set VITE_CF_BEACON_TOKEN in the build environment
+// (Netlify site settings) to turn it on. Unset: no script, and the footer does not mention analytics.
+const beaconToken = process.env.VITE_CF_BEACON_TOKEN;
+if (beaconToken && !/^[0-9a-f]{32}$/i.test(beaconToken)) throw new Error('VITE_CF_BEACON_TOKEN must be a 32-character hex token');
+const beacon = beaconToken
+  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${beaconToken}"}'></script>`
+  : '';
 
 function page({ path, title, description, body, jsonLd, indexable = true }) {
   const head = [
@@ -73,6 +81,7 @@ function page({ path, title, description, body, jsonLd, indexable = true }) {
     `<meta name="twitter:image" content="${OG_IMAGE}" />`,
     preload,
     pageAssets(path),
+    beacon,
     jsonLd && `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`,
   ]
     .filter(Boolean)
@@ -95,8 +104,9 @@ async function write(file, content) {
 for (const route of ROUTES) {
   const body = await server.render(route.path);
   const html = page({ ...route, body, jsonLd: server.jsonLdFor(route.path) });
-  // /revision is served from revision.html (Netlify and `vite preview` both resolve the extension), without a
-  // trailing-slash redirect, so the address matches the canonical URL.
+  // /revision is served from revision.html and /theme/droits from theme/droits.html (Netlify and `vite preview` both
+  // resolve the extension), without a trailing-slash redirect, so the address matches the canonical URL. Hubs and
+  // their pages use different words (/themes, /theme/…) so that no page is also a folder.
   await write(route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`, html);
 }
 await write(
@@ -124,13 +134,13 @@ const faq = server.faqWithCount(QUESTIONS.length);
 const llms = [
   `# ${SITE_NAME}`,
   '',
-  `> Quiz gratuit en français pour préparer l'examen de citoyenneté canadienne : ${QUESTIONS.length} questions à choix multiples avec la bonne réponse et son explication, un examen blanc de ${server.EXAM_SIZE} questions en ${server.EXAM_MINUTES} minutes (réussite : ${server.EXAM_PASS} bonnes réponses), une fiche de révision et une chronologie de l'histoire du Canada. Contenu vérifié avec le guide officiel « Découvrir le Canada ». Mis à jour le ${today}.`,
+  `> Quiz gratuit en français pour préparer l'examen de citoyenneté canadienne : ${QUESTIONS.length} questions à choix multiples avec la bonne réponse et son explication, ${server.EXAM_COUNT} examens blancs de ${server.EXAM_SIZE} questions en ${server.EXAM_MINUTES} minutes (réussite : ${server.EXAM_PASS} bonnes réponses), un cours par thème, une fiche de révision, une chronologie de l'histoire du Canada, une fiche par province et territoire, une calculatrice des 1 095 jours de présence effective, les étapes de la demande et un glossaire. Contenu vérifié avec le guide officiel « Découvrir le Canada ». Mis à jour le ${today}.`,
   '',
   `Projet open source de ${AUTHOR.name}. Sans compte ni publicité ; la progression reste dans le navigateur.`,
   '',
   '## Pages',
   '',
-  ...ROUTES.map((r) => `- [${r.label}](${urlOf(r.path)}): ${r.description}`),
+  ...ROUTES.filter((r) => !r.hideFromLlms).map((r) => `- [${r.label}](${urlOf(r.path)}): ${r.description}`),
   '',
   '## Contenu en texte brut',
   '',
