@@ -43,6 +43,7 @@ src/
   hooks/      état partagé de la progression, déroulement d'une série
   components/ layout (navigation), quiz, stats, revision, timeline, common
   pages/      une page par adresse (QuizPage, ThemePage, ExamPage, CalculatorPage…)
+netlify/functions/report.mts   POST /api/report : un signalement devient une fiche GitHub (logique dans src/lib/reportHandler.ts)
 ```
 
 La progression est enregistrée dans le navigateur (localStorage), par numéro de question. La progression de l'ancienne version est reprise automatiquement à la première visite.
@@ -66,6 +67,8 @@ Indiquez la source, idéalement le guide officiel [Découvrir le Canada](https:/
 GitHub Actions (`.github/workflows/ci.yml`) teste et construit chaque push, puis déploie sur Netlify avec la CLI : `main` en production, chaque pull request en aperçu (`pr-<numéro>--<site>.netlify.app`). Netlify ne construit plus depuis Git. Le secret `NETLIFY_AUTH_TOKEN` et les variables `NETLIFY_SITE_ID` et `VITE_CF_BEACON_TOKEN` du dépôt sont écrits par Terraform dans `argocd-bootstrap` (`iac/netlify`, `iac/cloudflare`) : ne les modifiez pas à la main. `netlify.toml` garde les redirections et les en-têtes. Les anciennes adresses `revision.html` et `chronologie.html` redirigent vers les nouvelles pages.
 
 Mesure d'audience : Cloudflare Web Analytics, sans témoin. Le site est créé par Terraform dans le dépôt `argocd-bootstrap` (`iac/cloudflare/definitions/prd_web_analytics.yaml`), qui donne le jeton public en sortie (`cloudflare_web_analytics_site_tokens`). Terraform l'écrit dans la variable `VITE_CF_BEACON_TOKEN` de ce dépôt ; la construction de production ajoute alors le script à chaque page et la mention dans le pied de page. Sans cette variable, aucun script n'est chargé.
+
+Signalements : sous chaque réponse, « Signaler un problème » envoie le nº de la question, un motif et un commentaire à `POST /api/report` (fonction Netlify). Après une vérification Cloudflare Turnstile, la fonction ouvre une fiche GitHub avec l'étiquette `signalement`, ou ajoute un commentaire à la fiche déjà ouverte pour cette question. Rien d'autre n'est envoyé : ni nom, ni courriel, ni adresse IP. Terraform (`argocd-bootstrap`) crée le widget Turnstile, écrit sa clé publique dans la variable `VITE_TURNSTILE_SITE_KEY` de ce dépôt, et les variables d'environnement Netlify `TURNSTILE_SECRET_KEY` et `GITHUB_ISSUES_TOKEN` (jeton GitHub limité aux fiches de ce dépôt). Sans clé publique (développement local, aperçus), le bouton ouvre le formulaire de fiche GitHub prérempli.
 
 ## Licence
 

@@ -376,3 +376,107 @@
   color: var(--mute);
   font-size: 14px;
 }
+
+/* "Signaler un problème" under a revealed answer */
+.report {
+  margin-top: 10px;
+}
+
+.reportToggle {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--mute);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.reportToggle:hover {
+  color: var(--ink);
+}
+
+.reportForm {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  display: grid;
+  gap: 12px;
+}
+
+.reportTitle {
+  margin: 0;
+  font-weight: 700;
+}
+
+.reportReasons {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.reportReasons legend {
+  font-size: 14px;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+
+.reportReasons label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reportComment {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.reportComment textarea {
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.reportTrap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.reportWidget:empty {
+  display: none;
+}
+
+.reportError {
+  margin: 0;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.reportActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reportDone {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--ok-bg);
+}
